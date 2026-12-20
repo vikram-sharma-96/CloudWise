@@ -1,0 +1,14 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/health", "destination": "/api/handler?route=/health" },
+    { "source": "/api/config", "destination": "/api/handler?route=/api/config" },
+    { "source": "/api/estimate", "destination": "/api/handler?route=/api/estimate" },
+    { "source": "/api/scenarios/:id", "destination": "/api/handler?route=/api/scenarios/:id" },
+    { "source": "/api/scenarios", "destination": "/api/handler?route=/api/scenarios" },
+    { "source": "/scenario/:id", "destination": "/index.html" },
+    { "source": "/rules", "destination": "/index.html" },
+    { "source": "/compare", "destination": "/index.html" }
+  ]
+}
