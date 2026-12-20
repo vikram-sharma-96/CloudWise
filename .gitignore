@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.vercel/
+*.sqlite*
+.taste-skill/
+cloudwise.local*.log
