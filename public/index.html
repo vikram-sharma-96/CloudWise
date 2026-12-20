@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>CloudWise · Cloud workload advisor</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="/"><svg width="38" height="32" viewBox="0 0 40 32" fill="none" aria-hidden="true"><path fill="#2064ee" d="M9 28A9 9 0 0 1 7 10.2a12.8 12.8 0 0 1 24.9 1.2A8.4 8.4 0 0 1 31 28Z"/><path d="m10 16 5 6 5-8 5 8 5-9" stroke="white" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round"/></svg> CloudWise</a>
+      <nav aria-label="Main navigation">
+        <a href="/">Estimator</a><a href="/compare">Compare</a><a href="/rules">How we decide</a>
+      </nav><span class="provider">ABES Cloud <small>Simulated rates</small></span>
+    </div>
+  </header>
+  <main class="frame">
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <div id="estimator" hidden>
+      <section class="intro">
+        <div><h1>Workload estimator</h1><p>Explore cloud options and estimate your monthly costs.</p></div>
+        <div class="actions"><button type="reset" form="workload" class="secondary" id="reset">Reset</button>
+        <button id="save" class="primary" type="button" disabled>Save scenario</button></div>
+      </section>
+      <div id="share" hidden></div>
+      <div class="workspace">
+        <form id="workload" class="panel inputs">
+          <h2>Workload settings</h2>
+          <label>Scenario name<input name="name" required maxlength="80" value="College ERP"></label>
+          <div class="split">
+            <label>Users<input name="users" type="number" min="1" max="1000000" value="800" required></label>
+            <label>Storage<input name="storageGb" type="number" min="0" max="1000000" step="any" value="120" required></label>
+          </div>
+          <label>Monthly data out<input name="dataOutGb" type="number" min="0" max="1000000" step="any" value="250" required></label>
+          <label>Traffic template<select id="template"><option value="">Custom traffic</option></select></label>
+          <div class="traffic-head"><strong>24-hour traffic</strong><button type="button" id="edit" aria-expanded="false" aria-controls="editor">Edit values</button></div>
+          <div id="traffic-bars"></div><div class="axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
+          <div id="editor" hidden><label>Requests per second<textarea name="traffic" rows="3" spellcheck="false" aria-describedby="traffic-hint"></textarea></label>
+          <small id="traffic-hint">Enter 24 hourly values, starting at midnight.</small></div>
+          <fieldset>
+            <legend>Workload requirements</legend>
+            <label class="check"><input name="osControl" type="checkbox"> Requires OS-level control</label>
+            <label class="check"><input name="campusOnly" type="checkbox"> Data must stay on campus</label>
+            <label class="check" id="public-option" hidden><input name="publicTier" type="checkbox"> Allows a public stateless tier</label>
+            <label class="check"><input name="saasFit" type="checkbox"> An existing SaaS product fits</label>
+            <label class="check"><input name="sharedGovernance" type="checkbox"> Requires a community cloud</label>
+          </fieldset>
+          <button class="primary" type="submit">Estimate workload</button>
+        </form>
+        <div class="results">
+          <section class="recommendation" aria-labelledby="rec-title">
+            <h2 id="rec-title">Recommended plan</h2>
+            <div id="recommendation"></div>
+            <canvas id="cloud-art" width="600" height="380" aria-hidden="true"></canvas>
+          </section>
+          <section class="panel" aria-labelledby="cost-title">
+            <div class="section-head"><div><h2 id="cost-title">Monthly cost comparison</h2><p class="sub">30 days · INR</p></div>
+              <div class="switch" aria-label="Cost view" role="group"><button id="table-view" aria-pressed="true">Table</button><button id="chart-view" aria-pressed="false">Chart</button></div></div>
+            <div id="costs" class="table-wrap"></div>
+          </section>
+          <section class="panel" aria-labelledby="scale-title">
+            <div class="section-head">
+              <div><h2 id="scale-title">Elasticity simulator</h2><p class="sub">Hourly instance counts</p></div>
+              <label class="sr-only" for="scale">Scaling option</label>
+              <select id="scale"><option value="paas">PaaS</option><option value="iaas">On-demand IaaS</option></select>
+            </div>
+            <div id="scale-results"></div>
+          </section>
+          <section class="panel" aria-labelledby="plan-title">
+            <h2 id="plan-title">Planning tools</h2>
+            <div id="bonus"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <div id="rules-page" hidden><section class="intro"><p class="eyebrow">METHODOLOGY</p><h1>How we decide</h1></section><div id="rules-body" class="panel prose"></div></div>
+    <div id="compare-page" hidden>
+      <section class="intro"><p class="eyebrow">SAVED WORKLOADS</p><h1>Compare scenarios</h1><p>Paste two saved scenario links or choose from your recent saves.</p></section>
+      <form id="compare-form" class="panel compare-form">
+        <label>Scenario A<input name="left" list="saved-list" placeholder="Paste scenario URL or ID" required></label>
+        <label>Scenario B<input name="right" list="saved-list" placeholder="Paste scenario URL or ID" required></label>
+        <datalist id="saved-list"></datalist>
+        <button class="primary" type="submit">Compare</button>
+      </form>
+      <section id="compare-results" class="panel" hidden aria-label="Scenario comparison"></section>
+    </div>
+  </main>
+  <footer class="frame">CloudWise · Cloud Hackathon 2026</footer>
+</body>
+</html>
